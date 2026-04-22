@@ -1,96 +1,36 @@
-<style>
-  .custom-navbar {
-    background: #f3f0ff; /* light purple */
-    border-bottom: 1px solid #e0d7ff;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
-  }
-
-  .navbar-brand {
-    color: #5a5abf !important;
-    font-weight: 700;
-    font-size: 1.4rem;
-  }
-
-  .nav-link {
-    color: #666 !important;
-    margin-right: 10px;
-    position: relative;
-    transition: 0.3s;
-  }
-
-  /* underline hover */
-  .nav-link::after {
-    content: "";
-    position: absolute;
-    width: 0%;
-    height: 2px;
-    bottom: 0;
-    left: 0;
-    background: #7c6ee6;
-    transition: 0.3s;
-  }
-
-  .nav-link:hover::after {
-    width: 100%;
-  }
-
-  .nav-link:hover {
-    color: #7c6ee6 !important;
-  }
-
-  /* Search */
-  .form-control {
-    border-radius: 25px;
-    border: 1px solid #ddd;
-    padding: 6px 15px;
-  }
-
-  .btn-search {
-    background: #e0d7ff;
-    border: none;
-    border-radius: 25px;
-    color: #5a5abf;
-    padding: 6px 18px;
-    font-weight: 500;
-    transition: 0.3s;
-  }
-
-  .btn-search:hover {
-    background: #cfc4ff;
-    box-shadow: 0 5px 15px rgba(124,110,230,0.3);
-  }
-</style>
-
-<nav class="navbar navbar-expand-lg custom-navbar">
+<nav class="navbar navbar-expand-lg bg-light">
   <div class="container-fluid">
-
-    <!-- Toggle -->
-    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarTogglerDemo01">
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarTogglerDemo01" aria-controls="navbarTogglerDemo01" aria-expanded="false" aria-label="Toggle navigation">
       <span class="navbar-toggler-icon"></span>
     </button>
-
-    <!-- Content -->
     <div class="collapse navbar-collapse" id="navbarTogglerDemo01">
-
-      <!-- Brand -->
-      <a class="navbar-brand" href="#">MyShop</a>
-
-      <!-- Links -->
-      <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-3">
+      <a class="navbar-brand" href="#">Shooping App</a>
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
         <li class="nav-item">
-          <a class="nav-link active" href="/products">Home</a>
+          <a class="nav-link active" aria-current="page" href="/products">Home</a>
         </li>
-        <li class="nav-item">
-          <a class="nav-link" href="/product/new">New</a>
-        </li>
+        <% if(currentUser && currentUser.role === 'seller'){ %>
+          <li class="nav-item">
+            <a class="nav-link" href="/product/new">New</a>
+          </li>
+        <% } %>
+        
+        <!-- <li class="nav-item">
+          <a class="nav-link disabled">Disabled</a>
+        </li> -->
       </ul>
-
-      <!-- Search -->
-      <form class="d-flex" role="search">
-        <input class="form-control me-2" type="search" placeholder="Search products...">
-        <button class="btn btn-search" type="submit">Search</button>
-      </form>
-
+      <div class="d-flex" role="search">
+        <% if(!currentUser){ %>
+          <a href="/login" class="nav-link mx-2">Login</a>
+        <% }  else{%>
+        <a href="#" class="nav-link">Hello, <%=currentUser.username%></a>
+        <a href="/user/cart" class="nav-link mx-2">
+          <i class="fa-solid fa-cart-shopping"></i>
+          <sup> <span class="badge bg-danger" ><%=currentUser.cart.length%></span> </sup>
+        </a>
+        <a href="/logout" class="nav-link mx-2">Logout</a>
+        <% } %>
+      </div>
     </div>
   </div>
 </nav>
