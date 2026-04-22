@@ -1,5 +1,5 @@
 
-// schema for your server side validation\\
+// schema for your server side validation\\//
 const Joi = require('joi');
 
 const productSchema = Joi.object({
