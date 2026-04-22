@@ -1,0 +1,122 @@
+<% layout('layouts/boilerplate') %>
+<%- include('../partials/navbar') %>    
+<%- include('../partials/flash') %>    
+
+<style>
+  body {
+    background: #f4f6fb;
+  }
+
+  /* Card */
+  .card {
+    border-radius: 18px;
+    overflow: hidden;
+    transition: all 0.35s ease;
+    background: #fff;
+  }
+
+  .card:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+  }
+
+  /* Image container */
+  .img-container {
+    width: 100%;
+    height: 220px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f1f2f6; /* light bg so gap clean lage */
+  }
+
+  .img-container img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain; /* 🔥 NO CROP */
+    transition: transform 0.4s ease;
+  }
+
+  .card:hover .img-container img {
+    transform: scale(1.05);
+  }
+
+  /* Text */
+  .card-title {
+    font-weight: 600;
+    color: #333;
+  }
+
+  .price {
+    color: #6a5acd;
+    font-weight: bold;
+  }
+
+  /* Buttons */
+  .btn-outline-primary,
+  .btn-outline-danger {
+    border-radius: 20px;
+    transition: 0.3s;
+  }
+
+  .btn-outline-primary:hover {
+    background: #6a5acd;
+    color: #fff;
+    box-shadow: 0 5px 15px rgba(106,90,205,0.4);
+  }
+
+  .btn-outline-danger:hover {
+    box-shadow: 0 5px 15px rgba(255,0,0,0.3);
+  }
+</style>
+
+<div class="container mt-4">
+  <div class="row g-4">
+
+    <% for(let item of products){ %>
+      
+      <div class="col-md-6 col-lg-4">
+        <div class="card h-100">
+
+          <!-- Image -->
+          <div class="img-container">
+            <img src="<%= item.img %>" alt="product">
+          </div>
+
+          <div class="card-body d-flex flex-column">
+
+            <!-- Name -->
+            <h5 class="card-title"><%= item.name %></h5>
+
+            <!-- Price -->
+            <p class="price mb-1">₹ <%= item.price %></p>
+
+            <!-- Description -->
+            <p class="card-text text-muted small">
+              <%= item.desc.substring(0, 60) %>...
+            </p>
+
+            <!-- Buttons -->
+            <div class="mt-auto">
+              <a href="/products/<%= item._id %>" class="btn btn-sm btn-outline-primary">
+                View Product
+              </a>
+
+              <form class="d-inline-block" action="/products/<%= item._id %>?_method=DELETE" method="POST">
+                <button class="btn btn-sm btn-outline-danger">
+                  Delete
+                </button>
+              </form>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+    <% } %>
+
+  </div>
+</div>
+
+</body>
+</html>
