@@ -1,36 +1,60 @@
-<nav class="navbar navbar-expand-lg bg-light">
-  <div class="container-fluid">
-    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarTogglerDemo01" aria-controls="navbarTogglerDemo01" aria-expanded="false" aria-label="Toggle navigation">
+<nav class="navbar navbar-expand-lg shadow-sm sticky-top custom-navbar">
+  <div class="container-fluid px-4">
+
+    <!-- Brand -->
+    <a class="navbar-brand fw-bold fs-4 text-dark" href="#">
+      🛍️ My Shop
+    </a>
+
+    <!-- Toggle -->
+    <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#navbarTogglerDemo01">
       <span class="navbar-toggler-icon"></span>
     </button>
+
+    <!-- Content -->
     <div class="collapse navbar-collapse" id="navbarTogglerDemo01">
-      <a class="navbar-brand" href="#">Shooping App</a>
-      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+
+      <!-- Left Links -->
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-3">
         <li class="nav-item">
-          <a class="nav-link active" aria-current="page" href="/products">Home</a>
+          <a class="nav-link fw-semibold text-dark hover-link" href="/products">Home</a>
         </li>
+
         <% if(currentUser && currentUser.role === 'seller'){ %>
-          <li class="nav-item">
-            <a class="nav-link" href="/product/new">New</a>
-          </li>
+        <li class="nav-item">
+          <a class="nav-link fw-semibold text-dark hover-link" href="/product/new">+ Add Product</a>
+        </li>
         <% } %>
-        
-        <!-- <li class="nav-item">
-          <a class="nav-link disabled">Disabled</a>
-        </li> -->
       </ul>
-      <div class="d-flex" role="search">
+
+      <!-- Right Section -->
+      <div class="d-flex align-items-center gap-3">
+
         <% if(!currentUser){ %>
-          <a href="/login" class="nav-link mx-2">Login</a>
-        <% }  else{%>
-        <a href="#" class="nav-link">Hello, <%=currentUser.username%></a>
-        <a href="/user/cart" class="nav-link mx-2">
-          <i class="fa-solid fa-cart-shopping"></i>
-          <sup> <span class="badge bg-danger" ><%=currentUser.cart.length%></span> </sup>
-        </a>
-        <a href="/logout" class="nav-link mx-2">Logout</a>
+          <a href="/login" class="btn btn-outline-dark rounded-pill px-3">Login</a>
+
+        <% } else { %>
+
+          <!-- Username -->
+          <span class="fw-semibold text-dark">
+            👋 <%= currentUser.username %>
+          </span>
+
+          <!-- Cart -->
+          <a href="/user/cart" class="position-relative text-dark fs-5">
+            <i class="fa-solid fa-cart-shopping"></i>
+
+            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+              <%= currentUser.cart ? currentUser.cart.length : 0 %>
+            </span>
+          </a>
+
+          <!-- Logout -->
+          <a href="/logout" class="btn btn-dark rounded-pill px-3">Logout</a>
+
         <% } %>
       </div>
+
     </div>
   </div>
 </nav>

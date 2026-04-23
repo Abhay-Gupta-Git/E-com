@@ -19,7 +19,7 @@ const cartRoutes = require('./routes/cart')
 
 
 
-mongoose.connect('mongodb://127.0.0.1:27017/shopping-sam-app')
+mongoose.connect('mongodb://127.0.0.1:27017/shopping-app')
 .then(()=>{
     console.log("DB connected successfully")
 })

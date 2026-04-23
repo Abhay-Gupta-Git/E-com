@@ -1,0 +1,30 @@
+/* 💜 FULL PAGE BACKGROUND */
+body {
+    background: linear-gradient(135deg, #f5f3ff, #ede9fe);
+    min-height: 100vh;
+  }
+  
+  /* 💜 NAVBAR */
+  .custom-navbar {
+    background: linear-gradient(135deg, #f3e8ff, #e9d5ff) !important;
+  }
+  
+  /* hover effect */
+  .hover-link {
+    position: relative;
+  }
+  
+  .hover-link::after {
+    content: "";
+    position: absolute;
+    width: 0%;
+    height: 2px;
+    background: #7c3aed;
+    left: 0;
+    bottom: 0;
+    transition: 0.3s;
+  }
+  
+  .hover-link:hover::after {
+    width: 100%;
+  }
